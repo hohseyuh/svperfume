@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SV PERFUME | Sabuhi Valiev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080809; /* Deep tinted black */
+            --text-main: #f4f4f0; /* Off-white luxury */
+            --text-muted: #888888;
+            --accent: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 5%;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .nav-logo img {
+            height: 35px;
+            object-fit: contain;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-muted);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-mark {
+            width: 90px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* Collection Grid */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 4rem 0 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2px; /* Brutalist minimal gap */
+            background-color: #222; /* Gap color */
+            border-top: 2px solid #222;
+            border-bottom: 2px solid #222;
+        }
+
+        .perfume-item {
+            position: relative;
+            background-color: var(--bg-color);
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .perfume-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) brightness(0.8);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .perfume-item:hover img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.03);
+        }
+
+        .item-details {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            box-sizing: border-box;
+            background: linear-gradient(to top, rgba(8,8,9,0.9) 0%, rgba(8,8,9,0) 100%);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .perfume-item:hover .item-details {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .item-details h3 {
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .contact-method {
+            margin: 2rem 0;
+        }
+
+        .email-link {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-main);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 5px;
+            transition: opacity 0.3s;
+        }
+
+        .email-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--text-main);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .email-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            border-top: 1px solid #1a1a1a;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1.5rem 5%; flex-direction: column; gap: 1rem; }
+            .nav-links a { margin: 0 1rem; }
+            .contact { padding: 5rem 5%; }
+            .email-link { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">
+            <img src="SV PERFUME full light.png" alt="SV PERFUME">
+        </div>
+        <div class="nav-links">
+            <a href="#collection">The Collection</a>
+            <a href="#contact">Inquiries</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <img src="SV PERFUME mark light.png" alt="SV Mark" class="hero-mark">
+        <h1>The Art of Scent</h1>
+        <p>Curated by Sabuhi Valiev</p>
+    </section>
+
+    <h2 class="section-title" id="collection">Acquisitions</h2>
+
+    <section class="gallery">
+        <div class="perfume-item">
+            <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop" alt="Perfume 1">
+            <div class="item-details">
+                <h3>Oud Nobile</h3>
+                <p>Woody & Spicy</p>
+            </div>
+        </div>
+        <div class="perfume-item">
+            <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop" alt="Perfume 2">
+            <div class="item-details">
+                <h3>Santal Blanc</h3>
+                <p>Floral Musk</p>
+            </div>
+        </div>
+        <div class="perfume-item">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&w=800&auto=format&fit=crop" alt="Perfume 3">
+            <div class="item-details">
+                <h3>Noir Intense</h3>
+                <p>Amber & Leather</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Private Consultations</h2>
+        <p>For bespoke recommendations, inventory inquiries, or to secure a specific fragrance, please contact Mr. Valiev directly.</p>
+        
+        <div class="contact-method">
+            <a href="mailto:inquiries@svperfume.com" class="email-link">inquiries@svperfume.com</a>
+        </div>
+        
+        </section>
+
+    <footer>
+        <p>&copy; 2026 SV PERFUME. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

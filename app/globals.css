@@ -1,0 +1,725 @@
+/* ============================================
+   DESIGN SYSTEM — SV PERFUME
+   ============================================ */
+
+:root {
+  /* Colour */
+  --bg: #0a0a0b;
+  --bg-elevated: #121214;
+  --surface: #161618;
+  --border: #252528;
+  --border-subtle: #1c1c1e;
+  --text: #f5f5f1;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6b6b6e;
+  --accent: #c9a962;
+  --accent-muted: rgba(201, 169, 98, 0.35);
+  --accent-soft: rgba(201, 169, 98, 0.12);
+  --white: #ffffff;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --page-padding: clamp(1.25rem, 5vw, 3rem);
+  --content-narrow: 36rem;
+  --content-wide: 64rem;
+
+  /* Typography */
+  --font-sans: var(--font-montserrat), 'Montserrat', sans-serif;
+  --font-serif: var(--font-playfair), 'Playfair Display', serif;
+  --text-xs: 0.7rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: clamp(2.25rem, 4vw, 3.5rem);
+  --text-hero: clamp(2.5rem, 6vw, 4.5rem);
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+  --tracking-tight: 0.02em;
+  --tracking-wide: 0.1em;
+  --tracking-wider: 0.15em;
+  --tracking-widest: 0.2em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 0.2s;
+  --duration-normal: 0.35s;
+  --duration-slow: 0.6s;
+  --duration-slower: 0.9s;
+
+  /* Radii & decoration */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  margin: 0;
+  line-height: var(--leading-tight);
+}
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero entrance (staggered on load) */
+.hero .heroMark {
+  animation: fadeInUp var(--duration-slower) var(--ease-out) both;
+}
+
+.hero .heroTitle {
+  animation: fadeInUp var(--duration-slower) var(--ease-out) 0.15s both;
+}
+
+.hero .heroSubtitle {
+  animation: fadeInUp var(--duration-slower) var(--ease-out) 0.3s both;
+}
+
+.hero .heroLine {
+  animation: fadeIn var(--duration-slow) var(--ease-out) 0.45s both;
+}
+
+/* Scroll reveal (initial state; toggled by JS) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal .perfumeItem {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.reveal-in .perfumeItem:nth-child(1) {
+  transition-delay: 0s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.reveal-in .perfumeItem:nth-child(2) {
+  transition-delay: 0.08s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.reveal-in .perfumeItem:nth-child(3) {
+  transition-delay: 0.16s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-6) var(--page-padding);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  z-index: 10;
+  transition: background-color var(--duration-normal), box-shadow var(--duration-normal);
+}
+
+.navLogo {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--duration-fast);
+}
+
+.navLogo:hover {
+  opacity: 0.9;
+}
+
+.navLogo img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.navLinks a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  transition: color var(--duration-normal), opacity var(--duration-normal);
+}
+
+.navLinks a:hover {
+  color: var(--accent);
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+
+.hero {
+  min-height: 87vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-8) var(--page-padding);
+  background: radial-gradient(ellipse 80% 50% at 50% 40%, var(--accent-soft) 0%, transparent 55%);
+}
+
+.heroMark {
+  width: 88px;
+  height: auto;
+  margin-bottom: var(--space-8);
+  opacity: 0.95;
+}
+
+.hero h1.heroTitle {
+  font-size: var(--text-hero);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+  color: var(--text);
+}
+
+.hero .heroSubtitle {
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-widest);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: var(--space-8);
+}
+
+.heroLine {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.8;
+}
+
+/* ============================================
+   SECTIONS & TYPOGRAPHY
+   ============================================ */
+
+.sectionTitle {
+  font-size: var(--text-4xl);
+  letter-spacing: var(--tracking-wide);
+  text-align: center;
+  margin: 0 0 var(--space-2);
+  color: var(--text);
+}
+
+.sectionTitleAccent {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+  margin: var(--space-4) auto 0;
+  border-radius: 1px;
+}
+
+.collectionIntro {
+  text-align: center;
+  max-width: var(--content-narrow);
+  margin: 0 auto var(--space-6);
+  padding: 0 var(--page-padding);
+}
+
+.collectionIntro p {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ============================================
+   GALLERY / COLLECTION GRID
+   ============================================ */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+  background-color: var(--surface);
+  padding: var(--space-1);
+  margin: 0 var(--page-padding);
+  border-radius: var(--radius-sm);
+  max-width: var(--content-wide);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.perfumeItem {
+  position: relative;
+  background-color: var(--bg);
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius-sm);
+}
+
+.perfumeItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(70%) brightness(0.82);
+  transition: filter var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.perfumeItem:hover img {
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1.04);
+}
+
+.itemDetails {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-6) var(--space-5);
+  box-sizing: border-box;
+  background: linear-gradient(to top, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.4) 60%, transparent 100%);
+  transform: translateY(16px);
+  opacity: 0;
+  transition: transform var(--duration-normal) var(--ease-out),
+    opacity var(--duration-normal) var(--ease-out);
+}
+
+.perfumeItem:hover .itemDetails {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.itemDetails h3 {
+  font-size: var(--text-2xl);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-1);
+  color: var(--text);
+}
+
+.itemDetails p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.itemDetails .viewDetail {
+  display: inline-block;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  margin-top: var(--space-3);
+  color: var(--accent);
+  opacity: 0.95;
+}
+
+.perfumeItemLink .itemDetails {
+  pointer-events: none;
+}
+
+/* ============================================
+   CONTACT
+   ============================================ */
+
+/* ============================================
+   CONTACT
+   ============================================ */
+
+.contact {
+  padding: var(--space-24) var(--page-padding);
+  /* High padding for gap emphasis */
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+  margin: var(--space-24) 0 0;
+  /* Add margin-top for extra gap */
+  border-radius: 0;
+  background: var(--accent-soft);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  border-left: none;
+  border-right: none;
+  box-sizing: border-box;
+}
+
+.contact h2 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-4);
+  color: var(--text);
+}
+
+.contact>p {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-12);
+}
+
+.contactMethod {
+  margin: var(--space-6) 0;
+}
+
+.contactNumber {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  /* Made it slightly larger for emphasis */
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+  text-align: center;
+  padding: var(--space-12) var(--page-padding);
+  border-top: 1px solid var(--border);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ============================================
+   PRODUCT DETAIL PAGE (SIMPLE REDESIGN)
+   ============================================ */
+
+.productPageSimple {
+  padding-top: var(--space-24);
+  min-height: 100vh;
+}
+
+.productContainer {
+  max-width: var(--content-wide);
+  margin: 0 auto;
+  padding: 0 var(--page-padding);
+}
+
+.backLinkSimple {
+  display: inline-block;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-normal);
+}
+
+.backLinkSimple:hover {
+  color: var(--accent);
+}
+
+.productGridSimple {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+  margin-bottom: var(--space-24);
+}
+
+.productImageWrapperSimple {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  background-color: var(--surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.productImageSimple {
+  object-fit: cover;
+}
+
+.productContentSimple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-4);
+}
+
+.productHeaderSimple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.productFamilySimple {
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.productTitleSimple {
+  font-size: var(--text-4xl);
+  color: var(--text);
+  margin: 0;
+}
+
+.productYearSimple {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.productDescriptionSimple {
+  font-size: var(--text-lg);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Price tags */
+.itemDetails .itemPrice {
+  font-size: var(--text-base);
+  color: var(--text);
+  margin-top: var(--space-1);
+  font-weight: 500;
+}
+
+.productPriceSimple {
+  display: block;
+  font-size: var(--text-xl);
+  color: var(--accent);
+  margin-top: var(--space-2);
+  font-weight: 500;
+}
+
+.productNotesSimple {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.noteGroup {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.noteLabel {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.noteList {
+  font-size: var(--text-base);
+  color: var(--text);
+}
+
+.productCtaSimple {
+  margin-top: var(--space-4);
+}
+
+.ctaButton {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background-color: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: background-color var(--duration-normal);
+  border-radius: var(--radius-sm);
+}
+
+.ctaButton:hover {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+/* Animations included in redesign */
+.productImageWrapperSimple,
+.productContentSimple {
+  animation: fadeInUp var(--duration-slow) var(--ease-out) both;
+}
+
+.productContentSimple {
+  animation-delay: 0.15s;
+}
+
+/* Responsive adjustments for simple design */
+@media (max-width: 768px) {
+  .productPageSimple {
+    padding-top: 6rem;
+  }
+
+  .productGridSimple {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .productTitleSimple {
+    font-size: var(--text-3xl);
+  }
+}
+
+/* ============================================
+   NOT FOUND
+   ============================================ */
+
+.notFoundWrap {
+  padding-top: 6rem;
+  text-align: center;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  nav {
+    padding: var(--space-4) var(--page-padding);
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .navLinks {
+    gap: var(--space-6);
+  }
+
+  .navLinks a {
+    margin: 0;
+  }
+
+  .contact {
+    padding: var(--space-16) var(--page-padding);
+    margin-top: var(--space-16);
+  }
+
+  .emailLink {
+    font-size: var(--text-lg);
+  }
+
+  .gallery {
+    margin: 0 var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  .productBack {
+    top: 4.5rem;
+    left: var(--page-padding);
+  }
+
+  .notesGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .sectionTitle {
+    font-size: var(--text-3xl);
+  }
+}
