@@ -10,13 +10,13 @@ import { getProductBySlug, getAllSlugs } from '@/lib/products';
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  const slugs = getAllSlugs();
+  const slugs = await getAllSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return { title: 'Product | SV PERFUME' };
   return {
     title: `${product.title} | SV PERFUME`,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
   const { notes } = product;
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="productGridSimple">
             <div className="productImageWrapperSimple">
               <Image
-                src={product.image}
+                src={`/api/products/${product.slug}/image`}
                 alt={product.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
