@@ -8,7 +8,7 @@ export default function Contact() {
       </p>
       <div className="contactMethod">
         <span className="contactNumber">
-          +994 50 123 45 67
+          +994 50 492 2692
         </span>
       </div>
     </section>
